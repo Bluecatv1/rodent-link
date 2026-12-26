@@ -4,10 +4,10 @@ const { start } = require('./helpers');
 
 const html = async (app, url, cookie) => (await app.request(url, { cookie })).text();
 
-test('Rodent Link offers the four apps', async (t) => {
+test('Rodent Link offers the five apps', async (t) => {
   const app = await start(t);
   const page = await html(app, '/', await app.member('marmot'));
-  for (const [href, name] of [['/chat', 'Rodent Chat'], ['/music', 'Rodent Music'], ['/space', 'Rodent Space'], ['/account', 'Rodent Account']]) {
+  for (const [href, name] of [['/chat', 'Rodent Chat'], ['/music', 'Rodent Music'], ['/pictures', 'Rodent Pictures'], ['/space', 'Rodent Space'], ['/account', 'Rodent Account']]) {
     assert.match(page, new RegExp(`class="app[^"]*" href="${href}"`), href);
     assert.ok(page.includes(name), name);
   }
@@ -17,7 +17,7 @@ test('Rodent Link offers the four apps', async (t) => {
 test('each app has a way back and only its own tabs', async (t) => {
   const app = await start(t);
   const cookie = await app.member('marmot');
-  for (const url of ['/chat', '/music', '/space', '/account', '/password']) {
+  for (const url of ['/chat', '/music', '/pictures', '/space', '/account', '/password']) {
     const page = await html(app, url, cookie);
     assert.match(page, /class="back" href="\/"/, url);
     assert.ok(!page.includes('href="/chat"'), url);

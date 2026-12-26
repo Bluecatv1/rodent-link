@@ -1,6 +1,6 @@
 # rodent-link
 
-One login for `/chat`, `/music` and `/space` on port 2030.
+One login for `/chat`, `/music`, `/pictures` and `/space` on port 2030.
 
 ## Run
 
@@ -19,13 +19,16 @@ The server speaks plain HTTP, so put HTTPS in front of it before using it over t
 
 ## Services
 
-`/` is Rodent Link, which opens the four apps. Each has a back button to it and its own tabs.
+`/` is Rodent Link, which opens the five apps. Each has a back button to it and its own tabs.
 
 - `/chat` (Rodent Chat): live chat over WebSocket between the two users. History is kept in `data/chat.jsonl`.
 - `/music` (Rodent Music): tabs for all music, albums, upload and new album. Both users upload MP3, FLAC, MP4
   or M4A (500 MB each at most) into one shared pool. Title, artist, album and cover are read from the file's
   tags; the `⋯` button on a song edits them or adds it to an album. There is no delete yet.
   Files with several ID3 tags in a row are kept, but their tags are not read (they can exhaust memory).
+- `/pictures` (Rodent Pictures): add JPEG, PNG or WebP pictures (25 MB each at most) to a day, with a description.
+  Both users see them grouped by day, newest first, and can edit any day or description. There is no delete yet.
+  Kept in `data/pictures/` and `data/pictures.json`.
 - `/account` (Rodent Account): profile, password change, and signing out of every device.
 - `/space` (Rodent Space): a pastel island you both explore at once. Seven biomes, ponds, beach and sea,
   eleven kinds of animals to meet, pet and feed, food to pick and fish, campfires, emotes and gifts, a map

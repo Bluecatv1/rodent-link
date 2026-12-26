@@ -2,7 +2,7 @@
 const root = document.documentElement;
 root.classList.add('js');
 
-const ORDER = ['/', '/chat', '/music', '/space', '/account', '/password'];
+const ORDER = ['/', '/chat', '/music', '/pictures', '/space', '/account', '/password'];
 const tabOf = (url) => ORDER.indexOf(new URL(url).pathname);
 
 // The old page leaves one way and the new one arrives from the other, by tab order.

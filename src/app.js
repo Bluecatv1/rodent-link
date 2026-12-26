@@ -9,6 +9,7 @@ const { servePublic, servePrivate } = require('./static');
 const { isAllowedHost } = require('./hosts');
 const { createChat } = require('../services/chat');
 const { createMusic } = require('../services/music');
+const { createPictures } = require('../services/pictures');
 const { createSpace } = require('../services/space');
 
 const COOKIE = 'rl_session';
@@ -124,6 +125,7 @@ function createApp(options) {
   const services = new Map([
     ['chat', createChat(options)],
     ['music', createMusic(options)],
+    ['pictures', createPictures(options)],
     ['space', createSpace(options)],
   ]);
   const onSessionEnd = (id) => services.forEach((service) => service.sessionEnded?.(id));

@@ -4,7 +4,7 @@
 _Written 2026-12-26. Repo is public: keep this file free of secrets._
 
 ### Goal
-A private two-user site on port 2030 with one login for `/chat`, `/music` and `/space`. The user wants it cyber secure.
+A private two-user site on port 2030 with one login for `/chat`, `/music`, `/pictures` and `/space`. The user wants it cyber secure.
 
 ### Done
 - Login (forced password change on first use, per-IP brute-force limits), WebSocket chat, music pool with uploads and albums, three.js grass plane.
@@ -32,7 +32,7 @@ A private two-user site on port 2030 with one login for `/chat`, `/music` and `/
 - `rodent-link.service` (user unit, Node `--permission`: reads this folder, writes `data/`).
 - `git-autopull-rodent-link.timer` (every minute) runs `~/.local/bin/git-autopull`, then `~/.local/bin/rodent-link-deploy` after a pull.
 - Logs: `journalctl --user -u rodent-link` and `-u git-autopull-rodent-link`.
-- `.env` (ignored) holds `INITIAL_PASSWORD`, `ALLOWED_HOSTS`, `TRUST_CLOUDFLARE`. `data/` (ignored) holds users, chat and music.
+- `.env` (ignored) holds `INITIAL_PASSWORD`, `ALLOWED_HOSTS`, `TRUST_CLOUDFLARE`. `data/` (ignored) holds users, chat, music and pictures.
 
 ### Open questions
 - Commit to the user's fork `achinhchin/rodent-link`, or a branch on `Bluecatv1/rodent-link`?
@@ -46,6 +46,10 @@ A private two-user site on port 2030 with one login for `/chat`, `/music` and `/
 - Untracked files here (including this one) make auto-pull skip if a pushed commit adds the same path.
 - Do not delete `data/users.json`: it would reset accounts to the first password.
 - Cloudflare's free plan caps uploads at 100 MB.
+
+### Rodent Pictures (2026-12-26)
+- Server `services/pictures.js`, page `public/pictures.{js,css}`, tests `test/pictures.test.js`.
+- `img-src 'self'` blocks `blob:` previews. Day and description travel as headers because the body is the raw image.
 
 ### Rodent Space (2026-12-26)
 - Server `services/space.js` keeps only what players change (`data/space.json`). Land, plants, items and animal paths are computed in the browser from `public/space/{land,life}.js`, so both players see the same world.

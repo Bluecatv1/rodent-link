@@ -30,6 +30,8 @@ const PRIVATE = new Map([
   ['/static/music.css', own('music.css')],
   ['/static/music-player.js', own('music-player.js')],
   ['/static/music-ui.js', own('music-ui.js')],
+  ['/static/pictures.js', own('pictures.js')],
+  ['/static/pictures.css', own('pictures.css')],
   ['/static/space.js', own('space.js')],
   ['/static/space.css', own('space.css')],
   ...['land', 'life', 'survival', 'models', 'scenery', 'effects', 'controls', 'hud'].map((name) => [`/static/space/${name}.js`, path.join(root, 'public', 'space', `${name}.js`)]),

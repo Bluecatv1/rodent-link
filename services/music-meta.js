@@ -66,4 +66,4 @@ async function readTags(file) {
   }
 }
 
-module.exports = { readTags, saveCover, cleanField, COVER_TYPES, MAX_COVER };
+module.exports = { readTags, saveCover, imageExt, cleanField, COVER_TYPES, MAX_COVER };

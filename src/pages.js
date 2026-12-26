@@ -7,6 +7,7 @@ const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const ICONS = {
   chat: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z',
   music: 'M9 18V6l10-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm10-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  pictures: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01',
   space: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
   account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 4-6 8-6s8 2 8 6',
   password: 'M6 11h12v10H6zM9 11V7a3 3 0 0 1 6 0v4',
@@ -22,6 +23,7 @@ const APPS = {
     name: 'Rodent Music', about: 'Your shared songs and albums', script: '/static/music.js', styles: '/static/music.css',
     tabs: [['#songs', 'All music', ICONS.music], ['#albums', 'Albums', ICONS.albums], ['#upload', 'Upload', ICONS.upload], ['#new', 'New album', ICONS.plus]],
   },
+  pictures: { name: 'Rodent Pictures', about: 'Your pictures, day by day', script: '/static/pictures.js', styles: '/static/pictures.css' },
   space: { name: 'Rodent Space', about: 'Explore an island together', script: '/static/space.js', styles: '/static/space.css' },
   account: {
     name: 'Rodent Account', about: 'Your password and sign-ins',
