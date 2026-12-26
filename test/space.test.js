@@ -20,7 +20,7 @@ test('serves the 3D page and its scripts, and nothing else from disk', async (t)
 
 test('serves the login page assets before sign-in, and nothing private', async (t) => {
   const app = await start(t);
-  for (const url of ['/static/app.css', '/static/ui.js', '/vendor/gsap.js', '/vendor/scrolltrigger.js', '/vendor/lenis.js', '/vendor/bricolage-grotesque-latin.woff2', '/vendor/anuphan-latin.woff2', '/vendor/anuphan-thai.woff2']) {
+  for (const url of ['/static/app.css', '/static/ui.js', '/vendor/gsap.js', '/vendor/scrolltrigger.js', '/vendor/lenis.js', '/static/fonts/shippori-mincho-latin.woff2', '/static/fonts/shippori-mincho-kanji.woff2', '/vendor/anuphan-latin.woff2', '/vendor/anuphan-thai.woff2']) {
     assert.strictEqual((await app.request(url)).status, 200, url);
   }
   assert.strictEqual((await app.request('/static/music.js')).status, 303);

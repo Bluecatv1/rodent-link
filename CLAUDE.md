@@ -11,7 +11,7 @@ A private two-user site on port 2030 with one login for `/chat`, `/music`, `/pic
 - Styled with the user's `/motion` and `/ui1` skills.
 - 2026-12-26: Rodent Link hub, four apps with their own tabs, Rodent Music redesign (tags, covers, custom player). Parsing of uploads was security reviewed; 2 memory crashes found and fixed.
 - 49 tests passed (`npm test`).
-- Added: `/account`, `POST /logout-all`, `data/covers/`, packages `music-metadata`, variable fonts Bricolage Grotesque and Anuphan.
+- Added: `/account`, `POST /logout-all`, `data/covers/`, packages `music-metadata`, variable font Anuphan.
 - Not yet reviewed: the tag-parsing fix (`safeToParse`), and no general code review of the redesign. No favicon (404). Headless Chromium checks passed before the security fixes and Cloudflare changes.
 - Security review found 7 issues, all fixed. Code changed after the review has not been reviewed.
 - Live at https://rodent.achinhchin.com; public HTTPS login page and HTTP redirect verified.
@@ -46,6 +46,11 @@ A private two-user site on port 2030 with one login for `/chat`, `/music`, `/pic
 - Untracked files here (including this one) make auto-pull skip if a pushed commit adds the same path.
 - Do not delete `data/users.json`: it would reset accounts to the first password.
 - Cloudflare's free plan caps uploads at 100 MB.
+
+### Look (2026-12-26)
+- Light washi-paper theme: earth tones, Mincho headings, red hanko seals, seigaiha waves on the login page and hub. Tokens are at the top of `public/app.css`; `--on-a` is the text colour on an `--a` fill.
+- Shippori Mincho is in `public/fonts/` (OFL). The kanji file holds only 鼠話音写島私: to use another character, subset the font again (`pyftsubset`) and extend its `unicode-range` in `app.css`.
+- The 3D island and its map keep their own colours; only the panels over it were restyled.
 
 ### Rodent Pictures (2026-12-26)
 - Server `services/pictures.js`, page `public/pictures.{js,css}`, tests `test/pictures.test.js`.

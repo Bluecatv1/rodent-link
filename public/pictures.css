@@ -4,14 +4,14 @@
 textarea { width: 100%; resize: vertical; }
 #days { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 1.5rem; }
 .day { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-.day h2 { font-size: 1.6rem; font-weight: 700; font-stretch: 85%; }
+.day h2 { font-size: 1.6rem; font-weight: 700; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem; align-items: start; }
-.picture { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.picture { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
 .picture a { display: block; background: var(--raise); }
 .picture img { display: block; width: 100%; height: auto; min-height: 6rem; object-fit: contain; }
 figcaption { display: grid; gap: .5rem; padding: .75rem; }
 .text { margin: 0; white-space: pre-wrap; -webkit-user-select: text; user-select: text; }
 .by { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-#edit { width: min(92vw, 28rem); max-height: 90dvh; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); }
-#edit::backdrop { background: rgb(8 7 10 / .75); }
+#edit { width: min(92vw, 28rem); max-height: 90dvh; padding: 1.25rem; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
+#edit::backdrop { background: rgb(43 37 33 / .5); }
 #edit form { display: grid; gap: .75rem; }

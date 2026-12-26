@@ -20,7 +20,8 @@ const PUBLIC = new Map([
   ['/vendor/gsap.js', dep('gsap', 'dist', 'gsap.min.js')],
   ['/vendor/scrolltrigger.js', dep('gsap', 'dist', 'ScrollTrigger.min.js')],
   ['/vendor/lenis.js', dep('lenis', 'dist', 'lenis.min.js')],
-  font('bricolage-grotesque', 'latin', 'standard'),
+  ['/static/fonts/shippori-mincho-latin.woff2', own('fonts/shippori-mincho-latin.woff2')],
+  ['/static/fonts/shippori-mincho-kanji.woff2', own('fonts/shippori-mincho-kanji.woff2')],
   font('anuphan', 'latin', 'wght'),
   font('anuphan', 'thai', 'wght'),
 ]);

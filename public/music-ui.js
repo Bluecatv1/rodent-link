@@ -22,8 +22,8 @@ export const titleOf = (track) => track.title || track.name;
 export const artistOf = (track) => track.artist || 'Unknown artist';
 export const coverUrl = (track) => (track.cover ? `/music/api/cover/${track.id}?v=${track.coverAt}` : null);
 
-// A steady colour for a song, so a missing cover still looks like itself.
-export const hueOf = (text) => [...text].reduce((sum, c) => (sum * 31 + c.codePointAt(0)) % 360, 7);
+// A steady colour for a song, so a missing cover still looks like itself. Only earth hues: clay to moss.
+export const hueOf = (text) => 12 + ([...text].reduce((sum, c) => (sum * 31 + c.codePointAt(0)) % 360, 7) % 90);
 
 export function art(track, node = element('span', 'art')) {
   node.style.setProperty('--h', hueOf(track.album || track.id));
